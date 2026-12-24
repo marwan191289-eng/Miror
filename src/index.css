@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* Institutional Obsidian Terminal Canvas (Zero visual clutter, calibrated contrast) */
+.neon-app-canvas {
+  background-color: #090D16;
+  background-image: radial-gradient(ellipse 80% 42% at 50% -12%, rgba(245, 158, 11, 0.04), transparent 72%);
+  background-repeat: no-repeat;
+}
+
+/* Primary Hairline Surface Panel */
+.neon-panel {
+  background-color: #0F1623;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.45);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.neon-panel:hover {
+  border-color: rgba(148, 163, 184, 0.26);
+}
+
+/* Elevated Executive Surface Panel (subtle amber hairline accent) */
+.neon-panel-amber {
+  background-color: #0F1623;
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  box-shadow: 0 1px 3px rgba(2, 6, 23, 0.5);
+  transition: border-color 150ms ease;
+}
+
+.neon-panel-amber:hover {
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+.neon-cta-btn {
+  background-color: #F59E0B;
+  color: #090D16;
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.neon-cta-btn:hover {
+  background-color: #FBBF24;
+  transform: translateY(-1px);
+}
+
+.neon-cta-btn:active {
+  transform: translateY(0);
+}
+
+@keyframes radar-ring-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.78;
+  }
+  70%,
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+.radar-pulse-ring {
+  animation: radar-ring-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.radar-pulse-ring-delay {
+  animation: radar-ring-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: 1.1s;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Refined Obsidian-Neon Developer Signature Styling */
+.neon-signature-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 18, 34, 0.96) 0%,
+    rgba(15, 23, 42, 0.92) 55%,
+    rgba(12, 20, 38, 0.96) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow:
+    0 0 26px -10px rgba(34, 211, 238, 0.32),
+    0 0 22px -12px rgba(245, 158, 11, 0.22),
+    inset 0 1px 0 rgba(34, 211, 238, 0.16);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.neon-signature-card:hover {
+  border-color: rgba(34, 211, 238, 0.48);
+  box-shadow:
+    0 0 32px -8px rgba(34, 211, 238, 0.42),
+    0 0 26px -10px rgba(245, 158, 11, 0.28),
+    inset 0 1px 0 rgba(34, 211, 238, 0.24);
+}
+
+.neon-signature-pill {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(14, 30, 48, 0.9));
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow:
+    0 0 18px -6px rgba(34, 211, 238, 0.34),
+    inset 0 1px 0 rgba(34, 211, 238, 0.14);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.neon-signature-pill:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow:
+    0 0 22px -4px rgba(34, 211, 238, 0.46),
+    inset 0 1px 0 rgba(34, 211, 238, 0.22);
+}
+
+.neon-monogram-emblem {
+  background: radial-gradient(circle at 30% 25%, rgba(34, 211, 238, 0.18), rgba(15, 22, 35, 0.95) 70%);
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  box-shadow:
+    0 0 14px -2px rgba(34, 211, 238, 0.4),
+    inset 0 0 10px rgba(245, 158, 11, 0.14);
+}
+
+.neon-accent-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.72) 25%,
+    rgba(245, 158, 11, 0.72) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.38);
+}
+
+/* Accessible keyboard focus ring across interactive controls */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-panel,
+  .neon-panel-amber,
+  .neon-cta-btn,
+  .neon-signature-card,
+  .neon-signature-pill {
+    transition: none !important;
+  }
+  .radar-pulse-ring,
+  .radar-pulse-ring-delay {
+    animation: none !important;
+    opacity: 0.3;
+  }
+}
+
+/* Precision thin scrollbars for terminal tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.45);
+}
